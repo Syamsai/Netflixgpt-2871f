@@ -1,10 +1,17 @@
 import React from "react";
 import Header from "./Header";
 import { validateFormData } from "../utils/validate";
+import { auth } from "../utils/firebase";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = React.useState(true);
   const [errorMessage, setErrorMessage] = React.useState(null);
+  const navigate = useNavigate();
 
   const email = React.useRef(null);
   const password = React.useRef(null);
@@ -18,6 +25,43 @@ const Login = () => {
       isSignInForm
     );
     setErrorMessage(message);
+    if (message) return;
+
+    if (!isSignInForm) {
+      //sign up logic
+      createUserWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value
+      )
+        .then((userCredential) => {
+          const user = userCredential.user;
+          console.log(user);
+          navigate("/browse");
+        })
+        .catch((error) => {
+          const errorCode = error.customData._tokenResponse.error.code;
+          const errorMessage = error.customData._tokenResponse.error.message;
+          setErrorMessage("Status Code - " + errorCode + "-" + errorMessage);
+        });
+    } else {
+      //sign in logic
+      signInWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value
+      )
+        .then((userCredential) => {
+          const user = userCredential.user;
+          console.log(user);
+          navigate("/browse");
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setErrorMessage("Status Code - " + errorCode + "-" + errorMessage);
+        });
+    }
   };
 
   const toggleSignInForm = () => {

@@ -3,11 +3,16 @@
 - Create Vite Scaffolding
 - Configured TailwindCSS
 - Header
-- Routing
+- Routing of App
 - Login Form
 - Sign up/In Form
 - Form Validation
 - useRef Hook
+- Firebase setup
+- Deploying our app to production
+- Create SignUp User Account
+- Implement Sign In user Api
+- Created Redux Store with userSlice
 
 # Features
 
